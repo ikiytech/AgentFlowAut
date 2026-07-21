@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentflow-ai"
+version = "0.1.0"
+description = "A model-agnostic, grounded AI agent framework"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "AgentFlow contributors" }]
+keywords = ["ai", "agents", "workflows", "llm"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+dependencies = [
+  "aiosqlite>=0.20,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "PyYAML>=6.0.2,<7",
+  "rich>=13.9,<15",
+  "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+google = [
+  "google-genai>=0.3.0",
+]
+antigravity = [
+  "google-antigravity>=0.1.0",
+]
+dev = [
+  "black>=24.10,<26",
+  "build>=1.2,<2",
+  "mypy>=1.14,<2",
+  "mkdocs>=1.6,<2",
+  "mkdocs-material>=9.5,<10",
+  "pytest>=8.3,<9",
+  "pytest-asyncio>=0.25,<1",
+  "pytest-cov>=6,<7",
+  "pytest-mock>=3.14,<4",
+  "ruff>=0.9,<1",
+  "types-PyYAML>=6.0,<7",
+]
+
+[project.scripts]
+agentflow = "agentflow.cli.app:app"
+
+[project.entry-points."agentflow.plugins"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentflow"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "RUF"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["agentflow"]
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = ["benchmark: non-gating performance characterization"]
+
+[tool.coverage.run]
+branch = true
+source = ["agentflow"]
+
+[tool.coverage.report]
+exclude_also = ['if TYPE_CHECKING:', '\.\.\.', 'raise NotImplementedError']
+show_missing = true
